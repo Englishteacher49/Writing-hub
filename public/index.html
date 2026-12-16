@@ -6,14 +6,16 @@
   <title>English Writing Bot — Academic & Humanities Coach</title>
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #f4f6f9;
       --card: #ffffff;
-      --primary: #2c4a3e;
-      --primary-light: #e8f0ec;
+      --primary: #1b365d;
+      --primary-light: #eaf0f8;
       --accent: #b85d3b;
       --text: #1f2933;
-      --muted: #616e7c;
+      --muted: #52606d;
       --border: #d9e2ec;
+      --notice-bg: #fffbeb;
+      --notice-border: #f59e0b;
     }
     * { box-sizing: border-box; }
     body {
@@ -21,26 +23,65 @@
       background: var(--bg);
       color: var(--text);
       margin: 0;
-      padding: 24px 16px;
+      padding: 20px 16px 40px;
       line-height: 1.55;
     }
     .container {
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto;
     }
-    header {
-      text-align: center;
-      margin-bottom: 24px;
+    /* Branded Header */
+    .app-header {
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 4px 12px rgba(27, 54, 93, 0.12);
     }
-    header h1 {
-      margin: 0 0 6px;
-      color: var(--primary);
-      font-size: 1.85rem;
+    .logo-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
-    header p {
+    .header-text h1 {
+      margin: 0 0 4px;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .header-text p {
       margin: 0;
-      color: var(--muted);
+      font-size: 0.92rem;
+      color: #d9e2ec;
     }
+    /* AI Privacy Notice */
+    .privacy-notice {
+      background: var(--notice-bg);
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--notice-border);
+      border-radius: 8px;
+      padding: 11px 15px;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+      color: #78350f;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .privacy-notice strong {
+      color: #92400e;
+    }
+    /* Cards & Controls */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -51,12 +92,12 @@
     }
     h2 {
       margin: 0 0 12px;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: var(--primary);
     }
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 10px;
     }
     .option-btn {
@@ -77,12 +118,12 @@
     }
     .option-btn strong {
       display: block;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--primary);
       margin-bottom: 3px;
     }
     .option-btn span {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--muted);
     }
     .row {
@@ -98,10 +139,10 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       font-family: inherit;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
     textarea {
-      min-height: 150px;
+      min-height: 155px;
       resize: vertical;
     }
     button.btn {
@@ -110,7 +151,7 @@
       border: none;
       border-radius: 8px;
       padding: 10px 16px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -138,7 +179,7 @@
       background: var(--primary-light);
     }
     .feedback-box {
-      background: #fdfbf7;
+      background: #f8fafc;
       border-left: 4px solid var(--accent);
       padding: 14px 16px;
       border-radius: 6px;
@@ -161,10 +202,29 @@
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>English Writing Bot</h1>
-      <p>Socratic Academic Writing Coach — Guiding your structure without rewriting your words</p>
+    <!-- Header with Logo -->
+    <header class="app-header">
+      <div class="logo-badge" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+          <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+          <path d="M2 2l7.586 7.586"></path>
+          <circle cx="11" cy="11" r="2"></circle>
+        </svg>
+      </div>
+      <div class="header-text">
+        <h1>English Writing Bot</h1>
+        <p>Academic &amp; Humanities Writing Coach — Socratic feedback without rewriting your work</p>
+      </div>
     </header>
+
+    <!-- AI & Data Privacy Notice -->
+    <div class="privacy-notice" role="note">
+      <span aria-hidden="true" style="font-size: 1.1rem; line-height: 1.2;">&#9432;</span>
+      <div>
+        <strong>AI &amp; Privacy Notice:</strong> Your drafts are processed by Google Gemini AI solely to generate educational feedback and are not used to train public models. Please do not enter sensitive personal data. Practice attempts and optional teacher submissions are logged securely for course assessment (<code>creynold@uco.fr</code>).
+      </div>
+    </div>
 
     <!-- STEP 1: Choose Writing Format -->
     <div class="card">
@@ -192,9 +252,9 @@
         <div style="flex: 1; min-width: 200px;">
           <label for="styleSelect" style="font-size:0.85rem; color:var(--muted);">Coaching Tone</label>
           <select id="styleSelect">
-            <option value="Encouraging & Socratic">Encouraging & Socratic</option>
-            <option value="Direct & Rigorous">Direct & Rigorous</option>
-            <option value="Gentle & Step-by-Step">Gentle & Step-by-Step</option>
+            <option value="Encouraging & Socratic">Encouraging &amp; Socratic</option>
+            <option value="Direct & Rigorous">Direct &amp; Rigorous</option>
+            <option value="Gentle & Step-by-Step">Gentle &amp; Step-by-Step</option>
           </select>
         </div>
         <div style="align-self: flex-end;">
@@ -261,7 +321,32 @@
       "Short Essay (5 Paragraphs)": "Goal: Write a complete 5-paragraph essay: Introduction, 3 Body Paragraphs (each starting with a clear topic sentence), and a Conclusion."
     };
 
-    // Task selection buttons
+    async function fetchWithTimeout(url, options, timeoutMs = 12000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const response = await fetch(url, { ...options, signal: controller.signal });
+        const text = await response.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch {
+          throw new Error("Server returned an unexpected response. Please check that /api is online and try again.");
+        }
+        if (!response.ok) {
+          throw new Error(data.error || `Server error (${response.status})`);
+        }
+        return data;
+      } catch (err) {
+        if (err.name === "AbortError") {
+          throw new Error("Request timed out. Please click again to retry.");
+        }
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     document.querySelectorAll("#taskGrid .option-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#taskGrid .option-btn").forEach(b => b.classList.remove("active"));
@@ -276,7 +361,6 @@
       document.getElementById("taskHint").textContent = taskHints[selectedTask] || "";
     }
 
-    // Load Topics
     document.getElementById("loadTopicsBtn").addEventListener("click", async () => {
       const btn = document.getElementById("loadTopicsBtn");
       const errDiv = document.getElementById("topicError");
@@ -285,13 +369,11 @@
       btn.textContent = "Generating Prompts...";
 
       try {
-        const res = await fetch("/api/topics", {
+        const data = await fetchWithTimeout("/api/topics", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ writing_task: selectedTask })
         });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Failed to load topics");
 
         const list = document.getElementById("topicsList");
         list.innerHTML = "";
@@ -337,7 +419,6 @@
       document.getElementById("submitDraftBtn").disabled = false;
     }
 
-    // Submit Draft for Coaching
     document.getElementById("submitDraftBtn").addEventListener("click", async () => {
       const text = document.getElementById("studentTextarea").value.trim();
       const errDiv = document.getElementById("coachError");
@@ -353,7 +434,7 @@
       btn.textContent = "Reviewing Structure...";
 
       try {
-        const res = await fetch("/api/coach", {
+        const data = await fetchWithTimeout("/api/coach", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -364,9 +445,7 @@
             attempt: attempt,
             history: history
           })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Coaching request failed");
+        }, 15000);
 
         const fbBox = document.getElementById("feedbackContainer");
         fbBox.textContent = data.feedback;
@@ -390,7 +469,6 @@
       }
     });
 
-    // Mini-Game
     document.getElementById("gameBtn").addEventListener("click", async () => {
       const box = document.getElementById("gameContainer");
       const resDiv = document.getElementById("gameResult");
@@ -400,12 +478,11 @@
       optsDiv.innerHTML = "Loading challenge...";
 
       try {
-        const res = await fetch("/api/game", {
+        const game = await fetchWithTimeout("/api/game", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ writing_task: selectedTask })
         });
-        const game = await res.json();
         document.getElementById("gameQuestion").textContent = game.question;
         optsDiv.innerHTML = "";
         game.options.forEach((opt, i) => {
@@ -421,16 +498,15 @@
           optsDiv.appendChild(b);
         });
       } catch (e) {
-        optsDiv.textContent = "Could not load challenge.";
+        optsDiv.textContent = e.message;
       }
     });
 
-    // Teacher Submission
     document.getElementById("teacherSubmitBtn").addEventListener("click", async () => {
       const status = document.getElementById("teacherStatus");
       status.textContent = "Sending...";
       try {
-        const res = await fetch("/api/submit_teacher", {
+        const data = await fetchWithTimeout("/api/submit_teacher", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -440,14 +516,12 @@
             student_text: document.getElementById("studentTextarea").value.trim()
           })
         });
-        const data = await res.json();
         status.textContent = data.message || "Submitted!";
       } catch (e) {
         status.textContent = "Submission error: " + e.message;
       }
     });
 
-    // Reset
     document.getElementById("resetBtn").addEventListener("click", () => {
       document.getElementById("studentTextarea").value = "";
       setActiveTopic(selectedTopic);
