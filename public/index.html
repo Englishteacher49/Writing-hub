@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Improve Your Business Writing</title>
+  <title>English Writing Bot</title>
   <style>
     * { 
       box-sizing: border-box; 
@@ -537,7 +537,7 @@
       color: #ffffff;
     }
 
-    /* Boardroom Register Makeover Tokens */
+    /* Academic Register Makeover Tokens */
     .casual-highlight {
       display: inline-block;
       background: #fef3c7;
@@ -882,7 +882,7 @@
   <!-- Startup Modal -->
   <div id="tone-modal">
     <div class="modal-card">
-      <h2>Welcome to the Writing Workshop</h2>
+      <h2>Welcome to the English Writing Bot</h2>
       <p class="byline">Designed by Charles Reynolds • UCO</p>
       <p class="subtitle">Please enter your first name and select a coaching style to begin:</p>
       
@@ -914,9 +914,9 @@
       </div>
       <div class="header-text-block">
         <span class="header-badge">AI Writing Lab</span>
-        <h1 class="header-title">Improve Your Writing Workshop</h1>
+        <h1 class="header-title">English Writing Bot</h1>
         <p class="header-attribution">Designed by Charles Reynolds • UCO</p>
-        <p class="header-subtitle">Business English Interactive Coaching</p>
+        <p class="header-subtitle">Humanities &amp; Academic English Interactive Coaching</p>
         <p class="header-meta">Université Catholique de l'Ouest • Angers, France</p>
       </div>
     </div>
@@ -1160,7 +1160,7 @@
 
       addMessage('user', `Student: ${studentName}\nPreferred Coaching Style: ${label}`);
 
-      const tempBubble = addMessage('ai', `Hello ${studentName}! Generating three workplace dilemmas for you to choose from...`);
+      const tempBubble = addMessage('ai', `Hello ${studentName}! Generating three humanities topics for you to choose from...`);
       tempBubble.querySelector('.msg').classList.add('loading-bubble');
 
       try {
@@ -1221,7 +1221,7 @@
       const bubble = document.createElement('div');
       bubble.className = 'msg';
       
-      let html = `<strong>Welcome to the Improve Your Writing Workshop!</strong><br>Select one of the workplace scenarios below, or click <strong>Refresh</strong> for 3 new ideas:`;
+      let html = `<strong>Welcome to the English Writing Bot!</strong><br>Select one of the humanities topics below, or click <strong>Refresh</strong> for 3 new ideas:`;
       html += `
         <div class="topic-selection-wrapper" id="topic-selection-container">
           <div class="topics-column" id="topics-cards-container">
@@ -1290,7 +1290,7 @@
 
       addMessage('user', `Selected Topic: ${title}`);
 
-      const instruction = `**Your Assignment:**\n${scenario}\n\nPlease write a short paragraph (3–5 sentences) presenting your position with at least one supporting argument or real-world example. Submit your paragraph below!`;
+      const instruction = `**Your Assignment:**\n${scenario}\n\nPlease write a short paragraph (3–5 sentences) presenting your position with at least one supporting argument or concrete example. Submit your paragraph below!`;
       addMessage('ai', instruction);
       conversation.push({ role: 'assistant', content: instruction });
 
@@ -1536,7 +1536,7 @@
             <span>Puzzle ${roundIdx + 1} of ${rounds.length}</span>
           </div>
           <div class="game-stage">
-            <div class="game-prompt-text"><strong>Goal:</strong> ${escapeHtml(item.goal || 'Assemble the phrase tiles into a smooth business sentence.')}</div>
+            <div class="game-prompt-text"><strong>Goal:</strong> ${escapeHtml(item.goal || 'Assemble the phrase tiles into a smooth academic sentence.')}</div>
             <div class="surgeon-tray" id="surgeon-tray"></div>
             <div class="surgeon-pool" id="surgeon-pool"></div>
             <button type="button" class="game-primary-btn" id="check-surgeon-btn">Check Sentence Order</button>
@@ -1634,7 +1634,7 @@
       renderRound();
     }
 
-    /* --- GAME 3: BOARDROOM REGISTER MAKEOVER --- */
+    /* --- GAME 3: ACADEMIC REGISTER MAKEOVER --- */
     function initRegisterMakeoverGame(container, rounds) {
       let roundIdx = 0;
 
@@ -1663,7 +1663,7 @@
             <div style="font-size:12.5px; color:#64748b; margin-bottom:6px;">Click two formal <strong>Power Tokens</strong> below to replace the highlighted casual words:</div>
             <div class="game-prompt-text" id="makeover-sentence">${buildSentenceHtml()}</div>
             <div class="token-bank" id="token-bank"></div>
-            <button type="button" class="game-primary-btn" id="check-makeover-btn">Check Executive Upgrade</button>
+            <button type="button" class="game-primary-btn" id="check-makeover-btn">Check Academic Upgrade</button>
             <div class="round-feedback"></div>
           </div>
         `;
@@ -1715,7 +1715,7 @@
             checkBtn.disabled = true;
             fbEl.innerHTML = `
               <div class="game-feedback-banner success">
-                ✅ <strong>Executive upgrade complete!</strong> ${escapeHtml(item.explanation || '')}
+                ✅ <strong>Academic upgrade complete!</strong> ${escapeHtml(item.explanation || '')}
                 <br>
                 <button type="button" class="game-primary-btn" id="next-makeover-btn">
                   ${roundIdx + 1 >= rounds.length ? 'Finish Drill' : 'Next Sentence →'}
@@ -1725,7 +1725,7 @@
             container.querySelector('#next-makeover-btn').addEventListener('click', () => {
               roundIdx++;
               if (roundIdx >= rounds.length) {
-                renderGameComplete(container, 'Your executive vocabulary is warmed up. Try replacing any casual verbs or connectors in your next draft!');
+                renderGameComplete(container, 'Your academic vocabulary is warmed up. Try replacing any casual verbs or connectors in your next draft!');
               } else {
                 renderRound();
               }
