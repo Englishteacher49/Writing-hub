@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Improve Your Business Writing</title>
+  <style>
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+    }
+    body { 
+      display: flex; 
+      flex-direction: column; 
+      height: 100vh; 
+      background: #f8fafc; 
+    }
+    
+    /* High-Contrast, Razor-Sharp Header */
+    header { 
+      background: #090d16; 
+      color: #ffffff; 
+      padding: 20px 32px; 
+      border-bottom: 2px solid #1e293b; 
+      display: flex; 
+      flex-direction: row; 
+      align-items: center; 
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px; 
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .header-left {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .header-logo-container {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #ffffff;
+      padding: 12px 18px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.9);
+      min-width: 140px;
+    }
+
+    .header-logo { 
+      height: 135px; 
+      width: auto; 
+      max-width: 260px;
+      object-fit: contain;
+      display: block;
+      filter: contrast(1.06) brightness(1.02);
+      image-rendering: auto;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      transform: translateZ(0);
+    }
+
+    .header-text-block {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      text-align: left;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      background: #0284c7;
+      color: #ffffff;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      width: fit-content;
+      margin-bottom: 2px;
+    }
+
+    .header-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: #ffffff;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+    }
+
+    .header-attribution {
+      font-size: 15px;
+      color: #38bdf8;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-subtitle {
+      font-size: 15px;
+      color: #f1f5f9;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .header-meta {
+      font-size: 13px;
+      color: #94a3b8;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* Right-Side AI & Privacy Notice Card */
+    .header-notice {
+      max-width: 390px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-left: 4px solid #f59e0b;
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: #f1f5f9;
+      font-size: 12.5px;
+      line-height: 1.45;
+      text-align: left;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .header-notice-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fbbf24;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-notice strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    @media (max-width: 1024px) {
+      .header-notice {
+        max-width: 100%;
+        width: 100%;
+      }
+    }
+
+    #chat-box { 
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 20px; 
+      display: flex; 
+      flex-direction: column; 
+      gap: 16px; 
+    }
+    
+    .msg-row { 
+      display: flex; 
+      align-items: flex-start; 
+      gap: 12px; 
+      width: 100%; 
+    }
+    .msg-row.user { 
+      justify-content: flex-end; 
+    }
+    .msg-row.ai { 
+      justify-content: flex-start; 
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+      animation: floatLogo 2.6s ease-in-out infinite;
+      overflow: hidden;
+    }
+    .avatar svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .msg { 
+      max-width: 86%; 
+      padding: 14px 18px; 
+      border-radius: 12px; 
+      line-height: 1.55; 
+      font-size: 15px; 
+      word-wrap: break-word; 
+      white-space: pre-wrap; 
+    }
+    .user .msg { 
+      background: #2563eb; 
+      color: white; 
+      border-bottom-right-radius: 2px; 
+    }
+    .ai .msg { 
+      background: #ffffff; 
+      color: #1e293b; 
+      border-bottom-left-radius: 2px; 
+      border: 1px solid #e2e8f0; 
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05); 
+    }
+
+    /* Post-Feedback Action Bar */
+    .post-feedback-actions {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      white-space: normal;
+    }
+    .action-choice-btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+    .btn-revise {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
+    }
+    .btn-revise:hover {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+    }
+    .btn-play-game {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
+    }
+    .btn-play-game:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.35);
+    }
+    .btn-play-game:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .btn-ask-teacher {
+      background: #fffbeb;
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+    }
+    .btn-ask-teacher:hover:not(:disabled) {
+      background: #fef3c7;
+      border-color: #d97706;
+    }
+
+    /* Inline Teacher Verification Drawer */
+    .teacher-review-box {
+      margin-top: 12px;
+      padding: 14px;
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 10px;
+      white-space: normal;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .teacher-review-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #92400e;
+    }
+    .teacher-review-textarea {
+      width: 100%;
+      min-height: 68px;
+      padding: 9px 11px;
+      border: 1px solid #fcd34d;
+      border-radius: 7px;
+      font-size: 13.5px;
+      resize: vertical;
+      outline: none;
+      background: #ffffff;
+      color: #1e293b;
+    }
+    .teacher-review-textarea:focus {
+      border-color: #d97706;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
+    }
+    .teacher-review-email {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid #fcd34d;
+      border-radius: 7px;
+      font-size: 13px;
+      outline: none;
+      background: #ffffff;
+      color: #1e293b;
+    }
+    .teacher-review-email:focus {
+      border-color: #d97706;
+    }
+    .teacher-review-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .btn-send-review {
+      background: #d97706;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-send-review:hover:not(:disabled) {
+      background: #b45309;
+    }
+    .btn-send-review:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .btn-cancel-review {
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .review-sent-badge {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #14532d;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: normal;
+    }
+
+    /* Interactive Mini-Game Card */
+    .game-card {
+      background: #f8fafc;
+      border: 2px solid #0284c7;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-top: 6px;
+      white-space: normal;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+    }
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .game-badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    .game-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .game-skip-btn {
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      color: #64748b;
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .game-skip-btn:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .game-reason {
+      font-size: 13.5px;
+      color: #475569;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    /* Streak Progress Pips */
+    .streak-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .pip {
+      width: 26px;
+      height: 8px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      transition: background 0.25s ease;
+    }
+    .pip.filled {
+      background: #16a34a;
+    }
+
+    /* Game Stage Box */
+    .game-stage {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .game-prompt-text {
+      font-size: 15px;
+      color: #0f172a;
+      font-weight: 500;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .game-options-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .game-opt-btn {
+      padding: 10px 14px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .game-opt-btn:hover:not(:disabled) {
+      background: #eff6ff;
+      border-color: #2563eb;
+    }
+    .game-opt-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+    .game-opt-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    /* Sentence Surgeon Tiles */
+    .surgeon-tray {
+      min-height: 52px;
+      background: #f1f5f9;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .surgeon-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .phrase-tile {
+      padding: 7px 11px;
+      background: #ffffff;
+      border: 1.5px solid #2563eb;
+      color: #1e3a8a;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .phrase-tile:hover {
+      background: #eff6ff;
+      transform: translateY(-1px);
+    }
+    .phrase-tile.in-tray {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    /* Boardroom Register Makeover Tokens */
+    .casual-highlight {
+      display: inline-block;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .upgraded-slot {
+      display: inline-block;
+      background: #dbeafe;
+      border: 1.5px solid #2563eb;
+      color: #1e40af;
+      padding: 1px 8px;
+      border-radius: 5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .token-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .power-token {
+      padding: 7px 12px;
+      background: #0f172a;
+      color: #38bdf8;
+      border: 1px solid #1e293b;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .power-token:hover:not(:disabled) {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .power-token:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .game-feedback-banner {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+    .game-feedback-banner.info {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+    .game-feedback-banner.success {
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #bbf7d0;
+    }
+    .game-primary-btn {
+      margin-top: 10px;
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .game-primary-btn:hover {
+      background: #0369a1;
+    }
+
+    /* Startup Modal */
+    #tone-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+    .modal-card {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 16px;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+      text-align: left;
+    }
+    .modal-card h2 {
+      font-size: 20px;
+      color: #0f172a;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+    .modal-card p.byline {
+      font-size: 13px;
+      color: #0284c7;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .modal-card p.subtitle {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .input-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .name-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 16px;
+      outline: none;
+    }
+    .name-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37,99,235,0.15);
+    }
+    .tone-options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tone-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      font-size: 14px;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .tone-btn strong {
+      color: #0f172a;
+      font-size: 14px;
+    }
+    .tone-btn span {
+      font-size: 12px;
+      color: #64748b;
+      font-weight: normal;
+    }
+    .tone-btn:hover {
+      background: #eff6ff;
+      border-color: #2563eb;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.15);
+    }
+
+    /* Topic Selection Layout */
+    .topic-selection-wrapper {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: row;
+      gap: 14px;
+      align-items: stretch;
+      white-space: normal;
+    }
+    @media (max-width: 640px) {
+      .topic-selection-wrapper {
+        flex-direction: column;
+      }
+    }
+    .topics-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .topic-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .topic-card:hover {
+      background: #eff6ff;
+      border-color: #2563eb;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px -2px rgba(37, 99, 235, 0.18);
+    }
+    .topic-card-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .topic-badge {
+      background: #2563eb;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .topic-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .topic-card-desc {
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.4;
+    }
+
+    /* Refresh Button */
+    .refresh-column {
+      display: flex;
+      flex-shrink: 0;
+    }
+    .refresh-topics-btn {
+      width: 125px;
+      background: #ffffff;
+      border: 1.5px dashed #0284c7;
+      border-radius: 10px;
+      color: #0369a1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      gap: 6px;
+    }
+    @media (max-width: 640px) {
+      .refresh-topics-btn {
+        width: 100%;
+        flex-direction: row;
+        padding: 10px;
+      }
+    }
+    .refresh-topics-btn:hover:not(:disabled) {
+      background: #f0f9ff;
+      border-color: #0284c7;
+      border-style: solid;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 6px -1px rgba(2, 132, 199, 0.15);
+    }
+    .refresh-topics-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      border-color: #cbd5e1;
+      color: #64748b;
+    }
+    .refresh-icon {
+      font-size: 22px;
+      line-height: 1;
+      transition: transform 0.4s ease;
+    }
+    .refresh-topics-btn.spinning .refresh-icon {
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+    .refresh-title {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .refresh-subtitle {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: normal;
+    }
+
+    .loading-bubble { 
+      font-style: italic; 
+      color: #64748b; 
+    }
+    
+    form { 
+      display: flex; 
+      padding: 12px 16px; 
+      background: white; 
+      border-top: 1px solid #e2e8f0; 
+      gap: 10px; 
+    }
+    form input { 
+      flex: 1; 
+      padding: 12px 14px; 
+      border: 1px solid #cbd5e1; 
+      border-radius: 8px; 
+      outline: none; 
+      font-size: 15px; 
+    }
+    form input:focus { 
+      border-color: #2563eb; 
+      box-shadow: 0 0 0 2px rgba(37,99,235,0.15); 
+    }
+    button[type="submit"] { 
+      background: #2563eb; 
+      color: white; 
+      border: none; 
+      padding: 0 22px; 
+      border-radius: 8px; 
+      cursor: pointer; 
+      font-weight: 600; 
+      font-size: 15px; 
+    }
+    button:disabled { 
+      opacity: 0.5; 
+      cursor: not-allowed; 
+    }
+  </style>
+</head>
+<body class="notranslate">
+
+  <!-- Startup Modal -->
+  <div id="tone-modal">
+    <div class="modal-card">
+      <h2>Welcome to the Writing Workshop</h2>
+      <p class="byline">Designed by Charles Reynolds • UCO</p>
+      <p class="subtitle">Please enter your first name and select a coaching style to begin:</p>
+      
+      <label class="input-label" for="student-name-field">First Name Only (no surname or student ID):</label>
+      <input type="text" id="student-name-field" class="name-input" placeholder="e.g. Thomas" autocomplete="given-name" required />
+
+      <label class="input-label">Select Feedback Tone:</label>
+      <div class="tone-options-list">
+        <button type="button" class="tone-btn" onclick="startWorkshop('direct', '⚡ Direct & Concise')">
+          <strong>⚡ Direct & Concise</strong>
+          <span>Candid diagnostic feedback prioritizing core corrections</span>
+        </button>
+        <button type="button" class="tone-btn" onclick="startWorkshop('balanced', '⚖️ Balanced & Professional')">
+          <strong>⚖️ Balanced & Professional</strong>
+          <span>Even balance of constructive critique and positive reinforcement</span>
+        </button>
+        <button type="button" class="tone-btn" onclick="startWorkshop('gentle', '🌱 Gentle & Encouraging')">
+          <strong>🌱 Gentle & Encouraging</strong>
+          <span>Warm, encouraging, and supportive feedback</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-left">
+      <div class="header-logo-container">
+        <img src="/logo.png" class="header-logo" alt="UCO Logo" onerror="this.outerHTML='<span style=\'font-size: 64px;\'>🎓</span>'" />
+      </div>
+      <div class="header-text-block">
+        <span class="header-badge">AI Writing Lab</span>
+        <h1 class="header-title">Improve Your Writing Workshop</h1>
+        <p class="header-attribution">Designed by Charles Reynolds • UCO</p>
+        <p class="header-subtitle">Business English Interactive Coaching</p>
+        <p class="header-meta">Université Catholique de l'Ouest • Angers, France</p>
+      </div>
+    </div>
+
+    <div class="header-notice">
+      <div class="header-notice-title">⚠️ AI &amp; Privacy Notice</div>
+      <p>This tool is powered by <strong>AI and can make errors</strong>—always verify important feedback. <strong>Do not share personal information</strong> with it: be careful with sharing your email address or full name, and <strong>use your first name only</strong>.</p>
+    </div>
+  </header>
+
+  <div id="chat-box"></div>
+
+  <form id="chat-form">
+    <input type="text" id="user-input" placeholder="Select your preferred topic above..." autocomplete="off" disabled required />
+    <button type="submit" id="send-btn" disabled>Submit</button>
+  </form>
+
+  <script>
+    const form = document.getElementById('chat-form');
+    const input = document.getElementById('user-input');
+    const chatBox = document.getElementById('chat-box');
+    const sendBtn = document.getElementById('send-btn');
+    
+    let conversation = [];
+    let selectedTone = 'balanced';
+    let studentName = 'Anonymous';
+    let chosenTopicTitle = '';
+    let seenTopicTitles = [];
+    let attemptCount = 0;
+    let currentGameMeta = { game_type: '', game_title: '' };
+    const feedbackRegistry = {};
+
+    const animatedAvatarSvg = `
+      <svg viewBox="0 0 100 100" width="100%" height="100%">
+        <defs>
+          <radialGradient id="bgG" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#2563eb" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="50" cy="50" r="48" fill="#0f172a" />
+        <circle cx="50" cy="50" r="48" fill="url(#bgG)" />
+        <g>
+          <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="7s" repeatCount="indefinite" />
+          <circle cx="50" cy="40" r="40" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6 8" stroke-linecap="round" opacity="0.85" />
+          <circle cx="50" cy="10" r="3" fill="#38bdf8" />
+        </g>
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0,0; 0,-3.5; 0,0" dur="2.8s" repeatCount="indefinite" />
+          <path d="M62 26 L70 34 L45 59 L37 61 L39 53 Z" fill="#3b82f6" />
+          <path d="M39 53 L37 61 L45 59 Z" fill="#e2e8f0" />
+          <circle cx="35" cy="63" r="2" fill="#f59e0b" />
+        </g>
+      </svg>
+    `;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatFeedbackHtml(text) {
+      let safe = escapeHtml(text);
+      safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      return safe;
+    }
+
+    function addMessage(role, text, showPostFeedbackChoices = false, fbId = '') {
+      const row = document.createElement('div');
+      row.className = `msg-row ${role}`;
+
+      if (role === 'ai') {
+        const avatar = document.createElement('div');
+        avatar.className = 'avatar';
+        avatar.innerHTML = animatedAvatarSvg;
+        row.appendChild(avatar);
+      }
+
+      const bubble = document.createElement('div');
+      bubble.className = 'msg';
+
+      if (role === 'ai') {
+        bubble.innerHTML = formatFeedbackHtml(text);
+      } else {
+        bubble.textContent = text;
+      }
+
+      if (showPostFeedbackChoices) {
+        document.querySelectorAll('.post-feedback-actions').forEach(el => el.remove());
+
+        const actionBar = document.createElement('div');
+        actionBar.className = 'post-feedback-actions';
+        actionBar.id = `actions-${fbId}`;
+        actionBar.innerHTML = `
+          <button type="button" class="action-choice-btn btn-revise" onclick="focusRevision()">
+            ✍️ Revise My Paragraph (Attempt ${attemptCount + 1})
+          </button>
+          <button type="button" class="action-choice-btn btn-play-game" onclick="launchPracticeGame(this)">
+            🎮 Practice Weak Spots (1-Min Game)
+          </button>
+          <button type="button" class="action-choice-btn btn-ask-teacher" onclick="openTeacherReviewBox('${fbId}', this)">
+            🙋 Contact the teacher
+          </button>
+        `;
+        bubble.appendChild(actionBar);
+      }
+
+      row.appendChild(bubble);
+      chatBox.appendChild(row);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      return row;
+    }
+
+    window.focusRevision = function() {
+      input.disabled = false;
+      sendBtn.disabled = false;
+      input.placeholder = `Edit and submit Attempt ${attemptCount + 1}...`;
+      input.focus();
+    };
+
+    /* =========================================================
+       TEACHER VERIFICATION REQUEST (Sent to creynold@uco.fr)
+       ========================================================= */
+    window.openTeacherReviewBox = function(fbId, btnEl) {
+      const bubble = btnEl.closest('.msg');
+      if (!bubble) return;
+
+      const existing = bubble.querySelector('.teacher-review-box');
+      if (existing) {
+        existing.querySelector('textarea').focus();
+        return;
+      }
+
+      btnEl.disabled = true;
+
+      const box = document.createElement('div');
+      box.className = 'teacher-review-box';
+      box.innerHTML = `
+        <div class="teacher-review-title">📩 Contact the teacher to verify this AI feedback</div>
+        <textarea class="teacher-review-textarea" id="doubt-text-${fbId}" placeholder="Which part of the AI's feedback are you unsure about? (e.g. 'I thought this preposition was correct—could you check?')"></textarea>
+        <input type="email" class="teacher-review-email" id="doubt-email-${fbId}" placeholder="Optional: your UCO email (e.g. name@etud.uco.fr) only if you want a direct reply" />
+        <div class="teacher-review-footer">
+          <button type="button" class="btn-cancel-review" onclick="closeTeacherReviewBox('${fbId}', this)">Cancel</button>
+          <button type="button" class="btn-send-review" onclick="submitTeacherReview('${fbId}', this)">Send to the teacher</button>
+        </div>
+      `;
+      bubble.appendChild(box);
+      box.querySelector('textarea').focus();
+      chatBox.scrollTop = chatBox.scrollHeight;
+    };
+
+    window.closeTeacherReviewBox = function(fbId, cancelBtn) {
+      const box = cancelBtn.closest('.teacher-review-box');
+      const bubble = cancelBtn.closest('.msg');
+      if (box) box.remove();
+      if (bubble) {
+        const askBtn = bubble.querySelector('.btn-ask-teacher');
+        if (askBtn) askBtn.disabled = false;
+      }
+    };
+
+    window.submitTeacherReview = async function(fbId, sendReviewBtn) {
+      const questionEl = document.getElementById(`doubt-text-${fbId}`);
+      const emailEl = document.getElementById(`doubt-email-${fbId}`);
+      const questionText = questionEl ? questionEl.value.trim() : '';
+      const studentEmail = emailEl ? emailEl.value.trim() : '';
+
+      if (!questionText) {
+        alert('Please explain briefly which part of the feedback you would like the teacher to check.');
+        if (questionEl) questionEl.focus();
+        return;
+      }
+
+      const contextRecord = feedbackRegistry[fbId] || { studentText: '', aiFeedback: '' };
+
+      sendReviewBtn.disabled = true;
+      sendReviewBtn.textContent = 'Sending...';
+
+      try {
+        const res = await fetch('/api', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'request_review',
+            student_name: studentName,
+            student_email: studentEmail,
+            topic_title: chosenTopicTitle,
+            tone: selectedTone,
+            question: questionText,
+            student_text: contextRecord.studentText,
+            ai_feedback: contextRecord.aiFeedback
+          })
+        });
+
+        const data = await res.json();
+
+        if (res.ok && data.status === 'sent') {
+          const box = sendReviewBtn.closest('.teacher-review-box');
+          if (box) {
+            box.outerHTML = `
+              <div class="review-sent-badge">
+                ✅ Sent to the teacher for verification! You can continue revising your paragraph below.
+              </div>
+            `;
+          }
+          focusRevision();
+        } else {
+          alert('Could not send verification request: ' + (data.error || 'Server error'));
+          sendReviewBtn.disabled = false;
+          sendReviewBtn.textContent = 'Send to the teacher';
+        }
+      } catch (err) {
+        alert('Network error: ' + err.message);
+        sendReviewBtn.disabled = false;
+        sendReviewBtn.textContent = 'Send to the teacher';
+      }
+    };
+
+    /* =========================================================
+       WORKSHOP START & TOPIC SELECTION
+       ========================================================= */
+    async function startWorkshop(toneKey, label) {
+      const nameInput = document.getElementById('student-name-field');
+      const enteredName = nameInput ? nameInput.value.trim() : '';
+
+      if (!enteredName) {
+        alert('Please enter your first name before selecting a style.');
+        if (nameInput) nameInput.focus();
+        return;
+      }
+
+      studentName = enteredName;
+      selectedTone = toneKey;
+
+      const modal = document.getElementById('tone-modal');
+      if (modal) modal.remove();
+
+      addMessage('user', `Student: ${studentName}\nPreferred Coaching Style: ${label}`);
+
+      const tempBubble = addMessage('ai', `Hello ${studentName}! Generating three workplace dilemmas for you to choose from...`);
+      tempBubble.querySelector('.msg').classList.add('loading-bubble');
+
+      try {
+        const res = await fetch('/api', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ 
+            action: 'start_session',
+            tone: selectedTone,
+            student_name: studentName,
+            exclude_topics: seenTopicTitles,
+            messages: [] 
+          })
+        });
+        const data = await res.json();
+        tempBubble.remove();
+
+        if (res.ok && data.topics && data.topics.length > 0) {
+          data.topics.forEach(t => { if (t.title) seenTopicTitles.push(t.title); });
+          presentTopicChoices(data.topics);
+        } else {
+          addMessage('ai', 'Error: ' + (data.error || 'Failed to load topics.'));
+        }
+      } catch (err) {
+        tempBubble.remove();
+        addMessage('ai', 'Network error: ' + err.message);
+      }
+    }
+
+    function renderTopicCardsHtml(topics) {
+      let html = '';
+      topics.forEach((t, index) => {
+        const escapedTitle = (t.title || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        const escapedScenario = (t.scenario || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        html += `
+          <div class="topic-card" onclick="selectTopic(${index}, '${escapedTitle}', '${escapedScenario}')">
+            <div class="topic-card-header">
+              <span class="topic-badge">Option ${index + 1}</span>
+              <span class="topic-card-title">${escapeHtml(t.title)}</span>
+            </div>
+            <div class="topic-card-desc">${escapeHtml(t.scenario)}</div>
+          </div>
+        `;
+      });
+      return html;
+    }
+
+    function presentTopicChoices(topics) {
+      const row = document.createElement('div');
+      row.className = 'msg-row ai';
+      row.id = 'topic-selection-row';
+
+      const avatar = document.createElement('div');
+      avatar.className = 'avatar';
+      avatar.innerHTML = animatedAvatarSvg;
+      row.appendChild(avatar);
+
+      const bubble = document.createElement('div');
+      bubble.className = 'msg';
+      
+      let html = `<strong>Welcome to the Improve Your Writing Workshop!</strong><br>Select one of the workplace scenarios below, or click <strong>Refresh</strong> for 3 new ideas:`;
+      html += `
+        <div class="topic-selection-wrapper" id="topic-selection-container">
+          <div class="topics-column" id="topics-cards-container">
+            ${renderTopicCardsHtml(topics)}
+          </div>
+          <div class="refresh-column">
+            <button type="button" id="refresh-topics-btn" class="refresh-topics-btn" onclick="refreshTopics()">
+              <span class="refresh-icon">🔄</span>
+              <span class="refresh-title">Refresh Topics</span>
+              <span class="refresh-subtitle">Get 3 new ideas</span>
+            </button>
+          </div>
+        </div>
+      `;
+      
+      bubble.innerHTML = html;
+      row.appendChild(bubble);
+      chatBox.appendChild(row);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    window.refreshTopics = async function() {
+      const btn = document.getElementById('refresh-topics-btn');
+      const cardsContainer = document.getElementById('topics-cards-container');
+      if (!btn || !cardsContainer) return;
+
+      btn.disabled = true;
+      btn.classList.add('spinning');
+      cardsContainer.style.opacity = '0.4';
+
+      try {
+        const res = await fetch('/api', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ 
+            action: 'start_session',
+            tone: selectedTone,
+            student_name: studentName,
+            exclude_topics: seenTopicTitles,
+            messages: [] 
+          })
+        });
+        const data = await res.json();
+
+        if (res.ok && data.topics && data.topics.length > 0) {
+          data.topics.forEach(t => { if (t.title) seenTopicTitles.push(t.title); });
+          cardsContainer.innerHTML = renderTopicCardsHtml(data.topics);
+        } else {
+          alert('Could not refresh topics: ' + (data.error || 'Server error'));
+        }
+      } catch (err) {
+        alert('Network error refreshing topics: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('spinning');
+        cardsContainer.style.opacity = '1';
+      }
+    };
+
+    window.selectTopic = function(index, title, scenario) {
+      chosenTopicTitle = title;
+      attemptCount = 0;
+
+      const container = document.getElementById('topic-selection-container');
+      if (container) container.remove();
+
+      addMessage('user', `Selected Topic: ${title}`);
+
+      const instruction = `**Your Assignment:**\n${scenario}\n\nPlease write a short paragraph (3–5 sentences) presenting your position with at least one supporting argument or real-world example. Submit your paragraph below!`;
+      addMessage('ai', instruction);
+      conversation.push({ role: 'assistant', content: instruction });
+
+      input.disabled = false;
+      sendBtn.disabled = false;
+      input.placeholder = "Write and submit your 3–5 sentence paragraph (Attempt 1)...";
+      input.focus();
+    };
+
+    /* =========================================================
+       DYNAMIC MINI-GAME ENGINE (Error Streak / Surgeon / Makeover)
+       ========================================================= */
+    window.launchPracticeGame = async function(btnEl) {
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = '⏳ Building custom drill...';
+      }
+
+      try {
+        const res = await fetch('/api', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'generate_game',
+            tone: selectedTone,
+            student_name: studentName,
+            topic_title: chosenTopicTitle,
+            messages: conversation
+          })
+        });
+        const data = await res.json();
+
+        if (res.ok && data.game && data.game.rounds && data.game.rounds.length > 0) {
+          if (btnEl) {
+            const bar = btnEl.closest('.post-feedback-actions');
+            if (bar) bar.remove();
+          }
+          renderInteractiveGame(data.game);
+        } else {
+          alert('Could not launch mini-game: ' + (data.error || 'Please try revising directly.'));
+          if (btnEl) {
+            btnEl.disabled = false;
+            btnEl.textContent = '🎮 Practice Weak Spots (1-Min Game)';
+          }
+        }
+      } catch (err) {
+        alert('Network error: ' + err.message);
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = '🎮 Practice Weak Spots (1-Min Game)';
+        }
+      }
+    };
+
+    function renderInteractiveGame(game) {
+      currentGameMeta = {
+        game_type: game.game_type || 'unknown',
+        game_title: game.game_title || 'Targeted Practice Drill'
+      };
+
+      const row = document.createElement('div');
+      row.className = 'msg-row ai';
+
+      const avatar = document.createElement('div');
+      avatar.className = 'avatar';
+      avatar.innerHTML = animatedAvatarSvg;
+      row.appendChild(avatar);
+
+      const bubble = document.createElement('div');
+      bubble.className = 'msg';
+
+      const card = document.createElement('div');
+      card.className = 'game-card';
+      card.innerHTML = `
+        <div class="game-header">
+          <div>
+            <span class="game-badge">AI-Selected Practice Drill</span>
+            <div class="game-title">${escapeHtml(currentGameMeta.game_title)}</div>
+          </div>
+          <button type="button" class="game-skip-btn" onclick="finishGameEarly(this)">Skip to Revision ✕</button>
+        </div>
+        <div class="game-reason">${escapeHtml(game.diagnosis_reason || '')}</div>
+        <div class="game-body"></div>
+      `;
+
+      bubble.appendChild(card);
+      row.appendChild(bubble);
+      chatBox.appendChild(row);
+
+      const bodyEl = card.querySelector('.game-body');
+
+      if (game.game_type === 'error_streak') {
+        initErrorStreakGame(bodyEl, game.rounds);
+      } else if (game.game_type === 'sentence_surgeon') {
+        initSentenceSurgeonGame(bodyEl, game.rounds);
+      } else if (game.game_type === 'register_makeover') {
+        initRegisterMakeoverGame(bodyEl, game.rounds);
+      } else {
+        initErrorStreakGame(bodyEl, game.rounds);
+      }
+
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    window.finishGameEarly = function(btn) {
+      const card = btn.closest('.game-card');
+      if (card) {
+        card.innerHTML = `<div style="font-size:13.5px; color:#475569;">Drill skipped. Ready whenever you want to submit <strong>Attempt ${attemptCount + 1}</strong> below!</div>`;
+      }
+      focusRevision();
+    };
+
+    function logGameCompletion() {
+      fetch('/api', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'log_game',
+          tone: selectedTone,
+          student_name: studentName,
+          topic_title: chosenTopicTitle,
+          game_type: currentGameMeta.game_type,
+          game_title: currentGameMeta.game_title
+        })
+      }).catch(err => console.warn('Game completion log failed:', err));
+    }
+
+    function renderGameComplete(container, summaryText) {
+      logGameCompletion();
+      container.innerHTML = `
+        <div class="game-feedback-banner success">
+          <strong>🏆 Drill Complete!</strong> ${escapeHtml(summaryText)}
+          <br>
+          <button type="button" class="game-primary-btn" onclick="focusRevision()">
+            ✍️ Apply This to Attempt ${attemptCount + 1}
+          </button>
+        </div>
+      `;
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    /* --- GAME 1: 3-IN-A-ROW ERROR STREAK --- */
+    function initErrorStreakGame(container, rounds) {
+      let streak = 0;
+      const targetStreak = 3;
+      let qIndex = 0;
+
+      function renderRound() {
+        const item = rounds[qIndex % rounds.length];
+        const pipsHtml = [0, 1, 2].map(i => `<span class="pip ${i < streak ? 'filled' : ''}"></span>`).join('');
+
+        container.innerHTML = `
+          <div class="streak-bar">
+            <span>Streak: ${streak}/${targetStreak}</span>
+            ${pipsHtml}
+          </div>
+          <div class="game-stage">
+            <div class="game-prompt-text">${escapeHtml(item.prompt_sentence)}</div>
+            <div class="game-options-col">
+              ${item.options.map((opt, idx) => `
+                <button type="button" class="game-opt-btn" data-idx="${idx}">${escapeHtml(opt)}</button>
+              `).join('')}
+            </div>
+            <div class="round-feedback"></div>
+          </div>
+        `;
+
+        const buttons = container.querySelectorAll('.game-opt-btn');
+        const fbEl = container.querySelector('.round-feedback');
+
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const chosen = parseInt(btn.getAttribute('data-idx'), 10);
+            buttons.forEach(b => b.disabled = true);
+
+            if (chosen === item.correct_index) {
+              btn.classList.add('correct');
+              streak++;
+              fbEl.innerHTML = `
+                <div class="game-feedback-banner success">
+                  ✅ <strong>Correct!</strong> ${escapeHtml(item.explanation || '')}
+                  <br>
+                  <button type="button" class="game-primary-btn" id="next-streak-btn">
+                    ${streak >= targetStreak ? 'Finish Drill' : 'Next Question →'}
+                  </button>
+                </div>
+              `;
+              container.querySelector('#next-streak-btn').addEventListener('click', () => {
+                if (streak >= targetStreak) {
+                  renderGameComplete(container, 'You hit 3 in a row! Use those same grammar instincts as you revise your paragraph.');
+                } else {
+                  qIndex++;
+                  renderRound();
+                }
+              });
+            } else {
+              btn.classList.add('wrong');
+              streak = 0;
+              fbEl.innerHTML = `
+                <div class="game-feedback-banner info">
+                  💡 <strong>Streak reset to 0/3.</strong> Hint: ${escapeHtml(item.hint || 'Check the grammar rule carefully.')}
+                  <br>
+                  <button type="button" class="game-primary-btn" id="retry-streak-btn">Try Next Round →</button>
+                </div>
+              `;
+              container.querySelector('#retry-streak-btn').addEventListener('click', () => {
+                qIndex++;
+                renderRound();
+              });
+            }
+            chatBox.scrollTop = chatBox.scrollHeight;
+          });
+        });
+      }
+
+      renderRound();
+    }
+
+    /* --- GAME 2: SENTENCE SURGEON --- */
+    function initSentenceSurgeonGame(container, rounds) {
+      let roundIdx = 0;
+
+      function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        if (copy.join('|') === arr.join('|') && copy.length > 1) {
+          [copy[0], copy[1]] = [copy[1], copy[0]];
+        }
+        return copy;
+      }
+
+      function renderRound() {
+        const item = rounds[roundIdx];
+        const correctSeq = item.correct_order || item.tiles;
+        let poolTiles = shuffleArray(correctSeq).map((text, id) => ({ id, text, placed: false }));
+        let placedIds = [];
+
+        container.innerHTML = `
+          <div class="streak-bar">
+            <span>Puzzle ${roundIdx + 1} of ${rounds.length}</span>
+          </div>
+          <div class="game-stage">
+            <div class="game-prompt-text"><strong>Goal:</strong> ${escapeHtml(item.goal || 'Assemble the phrase tiles into a smooth business sentence.')}</div>
+            <div class="surgeon-tray" id="surgeon-tray"></div>
+            <div class="surgeon-pool" id="surgeon-pool"></div>
+            <button type="button" class="game-primary-btn" id="check-surgeon-btn">Check Sentence Order</button>
+            <div class="round-feedback"></div>
+          </div>
+        `;
+
+        const trayEl = container.querySelector('#surgeon-tray');
+        const poolEl = container.querySelector('#surgeon-pool');
+        const checkBtn = container.querySelector('#check-surgeon-btn');
+        const fbEl = container.querySelector('.round-feedback');
+
+        function redrawTiles() {
+          trayEl.innerHTML = '';
+          poolEl.innerHTML = '';
+
+          if (placedIds.length === 0) {
+            trayEl.innerHTML = '<span style="font-size:12.5px; color:#64748b;">Click tiles below to build your sentence here...</span>';
+          } else {
+            placedIds.forEach(id => {
+              const tileObj = poolTiles.find(t => t.id === id);
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'phrase-tile in-tray';
+              btn.textContent = tileObj.text;
+              btn.title = 'Click to remove';
+              btn.onclick = () => {
+                placedIds = placedIds.filter(pid => pid !== id);
+                tileObj.placed = false;
+                fbEl.innerHTML = '';
+                redrawTiles();
+              };
+              trayEl.appendChild(btn);
+            });
+          }
+
+          poolTiles.forEach(tileObj => {
+            if (!tileObj.placed) {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'phrase-tile';
+              btn.textContent = tileObj.text;
+              btn.onclick = () => {
+                tileObj.placed = true;
+                placedIds.push(tileObj.id);
+                fbEl.innerHTML = '';
+                redrawTiles();
+              };
+              poolEl.appendChild(btn);
+            }
+          });
+        }
+
+        checkBtn.addEventListener('click', () => {
+          if (placedIds.length < correctSeq.length) {
+            fbEl.innerHTML = `<div class="game-feedback-banner info">Place all ${correctSeq.length} tiles into the box before checking!</div>`;
+            return;
+          }
+
+          const assembled = placedIds.map(id => poolTiles.find(t => t.id === id).text);
+          const isMatch = assembled.join(' ') === correctSeq.join(' ');
+
+          if (isMatch) {
+            checkBtn.disabled = true;
+            fbEl.innerHTML = `
+              <div class="game-feedback-banner success">
+                ✅ <strong>Smooth syntax!</strong> ${escapeHtml(item.explanation || '')}
+                <br>
+                <button type="button" class="game-primary-btn" id="next-surgeon-btn">
+                  ${roundIdx + 1 >= rounds.length ? 'Finish Drill' : 'Next Puzzle →'}
+                </button>
+              </div>
+            `;
+            container.querySelector('#next-surgeon-btn').addEventListener('click', () => {
+              roundIdx++;
+              if (roundIdx >= rounds.length) {
+                renderGameComplete(container, 'You assembled both sentences cleanly. Bring that same flow and linker structure into your revision!');
+              } else {
+                renderRound();
+              }
+            });
+          } else {
+            fbEl.innerHTML = `
+              <div class="game-feedback-banner info">
+                💡 <strong>Not quite right.</strong> Click any tile in the top box to move it back. Hint: ${escapeHtml(item.hint || 'Check where the transition word belongs.')}
+              </div>
+            `;
+          }
+          chatBox.scrollTop = chatBox.scrollHeight;
+        });
+
+        redrawTiles();
+      }
+
+      renderRound();
+    }
+
+    /* --- GAME 3: BOARDROOM REGISTER MAKEOVER --- */
+    function initRegisterMakeoverGame(container, rounds) {
+      let roundIdx = 0;
+
+      function renderRound() {
+        const item = rounds[roundIdx];
+        let slot1 = null;
+        let slot2 = null;
+
+        function buildSentenceHtml() {
+          let tpl = escapeHtml(item.sentence_template);
+          const s1Html = slot1
+            ? `<span class="upgraded-slot" data-slot="1" title="Click to clear">${escapeHtml(slot1)} ✕</span>`
+            : `<span class="casual-highlight">[1] ${escapeHtml(item.casual_1)}</span>`;
+          const s2Html = slot2
+            ? `<span class="upgraded-slot" data-slot="2" title="Click to clear">${escapeHtml(slot2)} ✕</span>`
+            : `<span class="casual-highlight">[2] ${escapeHtml(item.casual_2)}</span>`;
+
+          return tpl.replace('[1]', s1Html).replace('[2]', s2Html);
+        }
+
+        container.innerHTML = `
+          <div class="streak-bar">
+            <span>Upgrade ${roundIdx + 1} of ${rounds.length}</span>
+          </div>
+          <div class="game-stage">
+            <div style="font-size:12.5px; color:#64748b; margin-bottom:6px;">Click two formal <strong>Power Tokens</strong> below to replace the highlighted casual words:</div>
+            <div class="game-prompt-text" id="makeover-sentence">${buildSentenceHtml()}</div>
+            <div class="token-bank" id="token-bank"></div>
+            <button type="button" class="game-primary-btn" id="check-makeover-btn">Check Executive Upgrade</button>
+            <div class="round-feedback"></div>
+          </div>
+        `;
+
+        const sentenceEl = container.querySelector('#makeover-sentence');
+        const bankEl = container.querySelector('#token-bank');
+        const checkBtn = container.querySelector('#check-makeover-btn');
+        const fbEl = container.querySelector('.round-feedback');
+
+        function redrawMakeover() {
+          sentenceEl.innerHTML = buildSentenceHtml();
+          sentenceEl.querySelectorAll('.upgraded-slot').forEach(el => {
+            el.addEventListener('click', () => {
+              const sNum = el.getAttribute('data-slot');
+              if (sNum === '1') slot1 = null;
+              if (sNum === '2') slot2 = null;
+              fbEl.innerHTML = '';
+              redrawMakeover();
+            });
+          });
+
+          bankEl.innerHTML = '';
+          (item.token_bank || []).forEach(tok => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'power-token';
+            btn.textContent = tok;
+            btn.disabled = (slot1 === tok || slot2 === tok);
+            btn.addEventListener('click', () => {
+              if (!slot1) slot1 = tok;
+              else if (!slot2) slot2 = tok;
+              fbEl.innerHTML = '';
+              redrawMakeover();
+            });
+            bankEl.appendChild(btn);
+          });
+        }
+
+        checkBtn.addEventListener('click', () => {
+          if (!slot1 || !slot2) {
+            fbEl.innerHTML = `<div class="game-feedback-banner info">Select Power Tokens for both [1] and [2] before checking!</div>`;
+            return;
+          }
+
+          const c1 = (item.correct_tokens[0] || '').toLowerCase();
+          const c2 = (item.correct_tokens[1] || '').toLowerCase();
+
+          if (slot1.toLowerCase() === c1 && slot2.toLowerCase() === c2) {
+            checkBtn.disabled = true;
+            fbEl.innerHTML = `
+              <div class="game-feedback-banner success">
+                ✅ <strong>Executive upgrade complete!</strong> ${escapeHtml(item.explanation || '')}
+                <br>
+                <button type="button" class="game-primary-btn" id="next-makeover-btn">
+                  ${roundIdx + 1 >= rounds.length ? 'Finish Drill' : 'Next Sentence →'}
+                </button>
+              </div>
+            `;
+            container.querySelector('#next-makeover-btn').addEventListener('click', () => {
+              roundIdx++;
+              if (roundIdx >= rounds.length) {
+                renderGameComplete(container, 'Your executive vocabulary is warmed up. Try replacing any casual verbs or connectors in your next draft!');
+              } else {
+                renderRound();
+              }
+            });
+          } else {
+            fbEl.innerHTML = `
+              <div class="game-feedback-banner info">
+                💡 <strong>Not quite a match.</strong> Click an upgraded blue word above to swap it out. Hint: ${escapeHtml(item.hint || 'Match the meaning and part of speech of each highlighted word.')}
+              </div>
+            `;
+          }
+          chatBox.scrollTop = chatBox.scrollHeight;
+        });
+
+        redrawMakeover();
+      }
+
+      renderRound();
+    }
+
+    /* =========================================================
+       PARAGRAPH SUBMISSION HANDLER
+       ========================================================= */
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+
+      attemptCount++;
+      addMessage('user', text);
+      conversation.push({ role: 'user', content: text });
+      input.value = '';
+      sendBtn.disabled = true;
+
+      const loadingRow = addMessage('ai', 'Reviewing your paragraph...');
+      loadingRow.querySelector('.msg').classList.add('loading-bubble');
+
+      try {
+        const res = await fetch('/api', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ 
+            action: 'evaluate',
+            tone: selectedTone,
+            student_name: studentName,
+            topic_title: chosenTopicTitle,
+            messages: conversation 
+          })
+        });
+
+        const data = await res.json();
+        loadingRow.remove();
+
+        if (res.ok && data.reply) {
+          const fbId = 'fb_' + Date.now();
+          feedbackRegistry[fbId] = {
+            studentText: text,
+            aiFeedback: data.reply
+          };
+
+          addMessage('ai', data.reply, true, fbId);
+          conversation.push({ role: 'assistant', content: data.reply });
+          input.placeholder = `Submit Attempt ${attemptCount + 1} or try the 1-minute practice game above...`;
+        } else {
+          addMessage('ai', 'Error: ' + (data.error || `Server responded with status ${res.status}`));
+        }
+      } catch (err) {
+        loadingRow.remove();
+        addMessage('ai', 'Network error: ' + err.message);
+      } finally {
+        sendBtn.disabled = false;
+        input.focus();
+      }
+    });
+  </script>
+</body>
+</html>

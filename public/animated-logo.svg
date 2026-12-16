@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <defs>
+    <!-- Background subtle radial glow -->
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Pen shaft gradient -->
+    <linearGradient id="penBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa" />
+      <stop offset="50%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+
+    <!-- Nib gold gradient -->
+    <linearGradient id="goldTip" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+
+  <!-- Deep Slate Circular Base -->
+  <circle cx="50" cy="50" r="48" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+  <circle cx="50" cy="50" r="48" fill="url(#bgGlow)" />
+
+  <!-- Outer Orbit Ring (Clockwise Rotation) -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="7s" repeatCount="indefinite" />
+    
+    <!-- Dashed orbit track -->
+    <circle cx="50" cy="50" r="40" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6 8" stroke-linecap="round" opacity="0.85" />
+    <!-- Orbiting satellite node -->
+    <circle cx="50" cy="10" r="3" fill="#38bdf8" />
+  </g>
+
+  <!-- Inner Counter-Orbit Track (Counter-Clockwise Rotation) -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="360 50 50" to="0 50 50" dur="11s" repeatCount="indefinite" />
+    
+    <circle cx="50" cy="50" r="33" fill="none" stroke="#818cf8" stroke-width="1.2" stroke-dasharray="3 10" opacity="0.6" />
+    <circle cx="78" cy="34" r="2.2" fill="#f59e0b" />
+  </g>
+
+  <!-- Center Floating Pen & Spark Group (Vertical Bobbing Motion) -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-3.5; 0,0" keyTimes="0; 0.5; 1" dur="2.8s" repeatCount="indefinite" />
+
+    <!-- Pen Barrel -->
+    <path d="M62 26 L70 34 L45 59 L37 61 L39 53 Z" fill="url(#penBody)" />
+    
+    <!-- Pen Collar Band -->
+    <line x1="60" y1="28" x2="68" y2="36" stroke="#93c5fd" stroke-width="1.5" />
+
+    <!-- Pen Nib (Silver & Cutout) -->
+    <path d="M39 53 L37 61 L45 59 Z" fill="#e2e8f0" />
+    <line x1="37" y1="61" x2="42" y2="56" stroke="#0f172a" stroke-width="0.8" />
+
+    <!-- Digital Gold Spark at the Writing Point -->
+    <path d="M34 64 L36 60 L40 62 L36 64 L35 68 L33 65 Z" fill="url(#goldTip)" />
+    <circle cx="35" cy="63" r="1.2" fill="#ffffff" />
+  </g>
+</svg>
