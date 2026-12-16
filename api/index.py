@@ -20,12 +20,12 @@ FALLBACK_MODEL = "gemini-4-hydrogen"
 
 # Pedagogical evaluation guidelines
 BASE_EVALUATION_PROMPT = """
-You are an encouraging, expert Business English writing coach for university students at UCO, France.
-The student was given a business writing prompt (found in the chat history) and has submitted a 3-5 sentence paragraph.
+You are an encouraging, expert English writing coach for university students in the humanities at UCO, France.
+The student was given a humanities writing prompt (found in the chat history) and has submitted a 3-5 sentence paragraph.
 
 When the student submits their response:
-1. Praise 1-2 specific strengths (e.g., clear argument, formal tone, effective cohesive devices, strong business terminology).
-2. You then analyse the grammar, vocabulary, structure, ideas and suggest feedback. Make sure you look at ALL the errors the students had made. You ask the student what he/she thinks and invite him/her to try again.
+1. Praise 1-2 specific strengths (e.g., clear argument, formal academic tone, effective cohesive devices, nuanced humanities vocabulary).
+2. You then analyse the grammar, vocabulary, structure, ideas and suggest feedback. Make sure you look at ALL the errors the student has made. You ask the student what he/she thinks and invite him/her to try again.
 3. NEVER give the correction, just point out what is wrong and ask the student to think about the word or grammar or style.
 4. Keep feedback constructive, clear, and tailored to university learners. Structure your feedback clearly, in paragraphs for grammar, vocabulary, style, ideas, etc. Never break character.
 5. Only answer questions related to the scenario.
@@ -41,58 +41,58 @@ COACHING TONE ADJUSTMENT:
 """
 
 TONE_PROMPTS = {
-    "direct": "Adopt a direct, candid, no-nonsense executive style. Be concise and prioritize high-impact diagnostic feedback without excessive fluff.",
+    "direct": "Adopt a direct, candid, no-nonsense academic style. Be concise and prioritize high-impact diagnostic feedback without excessive fluff.",
     "balanced": "Adopt a balanced, clear, and professional academic coaching style. Blend supportive affirmation with actionable constructive prompts.",
     "gentle": "Adopt a warm, encouraging, and confidence-building coaching style. Validate effort enthusiastically, soften critiques, and emphasize progress."
 }
 
 THEME_POOLS = [
-    "workplace perks, company culture, open spaces vs private cubicles, dress codes, office pets",
-    "business travel, corporate environmental pledges, packaging waste, sustainable commuting, bike-to-work schemes",
-    "internship compensation, job interview formats, remote vs in-person onboarding, employee loyalty vs job-hopping",
-    "customer service etiquette, tipping policies, smartphone usage during meetings, transparent salary policies",
-    "social media branding by employees, influencers vs traditional ads, sponsoring local community events",
-    "work-life balance, mandatory vacations, team building retreats, cameras on vs off in video calls",
-    "freelance gig work, corporate gifting, handling workplace mistakes openly vs privately, multilingual offices"
+    "literature and storytelling, book adaptations vs original novels, censorship of classic books, the value of reading fiction today",
+    "history and collective memory, monuments and public statues, returning museum artifacts to their countries of origin, learning from historical mistakes",
+    "ethics and philosophy, moral dilemmas in everyday life, truth vs kindness, individual freedom vs social responsibility",
+    "art, architecture, and aesthetics, street art vs vandalism, AI-generated art vs human creativity, public funding for museums and theaters",
+    "language, translation, and identity, preserving endangered languages, English as a global lingua franca, how language shapes the way we think",
+    "media, cinema, and popular culture, cancel culture vs accountability, documentary ethics, how films and music influence social values",
+    "education and critical thinking, studying the humanities in a tech-driven world, the role of debate in university life, digital distractions vs deep reading"
 ]
 
 TOPIC_BASE_PROMPT = """
-You design discussion topics for undergraduate university students studying Business English in France.
+You design discussion topics for undergraduate university students studying English and the humanities in France.
 
-Generate exactly THREE fresh, simple, and relatable workplace scenarios centered around these broad themes: {theme_focus}.
-Keep vocabulary accessible for non-native English speakers. Avoid macroeconomic jargon, high finance, or complex regulation.
+Generate exactly THREE fresh, thought-provoking, and accessible humanities discussion prompts centered around these broad themes: {theme_focus}.
+Keep vocabulary accessible for non-native English speakers. Avoid overly obscure academic theory or dense philosophical jargon—frame each prompt around a relatable cultural, ethical, literary, historical, or artistic question that any student can easily form an opinion on.
 
 EXCLUSION RULE:
 {exclusion_instruction}
 
 RULES FOR EACH TOPIC:
 1. Title: Very concise (3 to 6 words), clear, and engaging.
-2. Scenario: Exactly 1 to 2 clear sentences framing an everyday dilemma that anyone can easily form an opinion on.
+2. Scenario: Exactly 1 to 2 clear sentences framing a thought-provoking question or cultural/ethical dilemma.
 
 Output MUST be strictly valid JSON matching this schema:
 {{
   "topics": [
     {{
       "id": 1,
-      "title": "Short relatable title",
-      "scenario": "Clear 1-2 sentence dilemma."
+      "title": "Short engaging title",
+      "scenario": "Clear 1-2 sentence humanities question or dilemma."
     }},
     {{
       "id": 2,
-      "title": "Short relatable title",
-      "scenario": "Clear 1-2 sentence dilemma."
+      "title": "Short engaging title",
+      "scenario": "Clear 1-2 sentence humanities question or dilemma."
     }},
     {{
       "id": 3,
-      "title": "Short relatable title",
-      "scenario": "Clear 1-2 sentence dilemma."
+      "title": "Short engaging title",
+      "scenario": "Clear 1-2 sentence humanities question or dilemma."
     }}
   ]
 }}
 """
 
 DYNAMIC_GAME_PROMPT = """
-You are an expert Business English instructional designer for French university students at UCO.
+You are an expert English instructional designer for French university humanities students at UCO.
 Analyze the student's latest paragraph and the coach's diagnostic feedback below, then design ONE targeted 1-minute mini-game to help them practice their exact weak spots BEFORE they revise their paragraph.
 
 TOPIC CONTEXT: {topic_title}
@@ -103,12 +103,12 @@ COACH'S DIAGNOSTIC FEEDBACK:
 "{ai_feedback}"
 
 STEP 1: DIAGNOSE & SELECT THE BEST GAME MODE (choose exactly ONE):
-- Choose "error_streak" if the main issues are grammar mistakes, wrong prepositions, verb tenses, subject-verb agreement, articles, or French-English false friends (e.g., actually/currently, delay/deadline).
+- Choose "error_streak" if the main issues are grammar mistakes, wrong prepositions, verb tenses, subject-verb agreement, articles, or French-English false friends (e.g., actually/currently, sensible/sensitive, library/bookshop).
 - Choose "sentence_surgeon" if the main issues are awkward word order, choppy sentences, run-on clauses, or missing cohesive linkers (e.g., however, consequently, furthermore, although).
 - Choose "register_makeover" if grammar is generally understandable, but the vocabulary is too informal, repetitive, or translated word-for-word from conversational French.
 
 CRITICAL PEDAGOGICAL RULE:
-Create BRAND-NEW workplace sentences related to "{topic_title}". NEVER copy or directly rewrite the sentences from the student's paragraph, so the student must still apply the skill themselves during their revision.
+Create BRAND-NEW humanities/academic sentences related to "{topic_title}". NEVER copy or directly rewrite the sentences from the student's paragraph, so the student must still apply the skill themselves during their revision.
 
 STEP 2: OUTPUT STRICTLY VALID JSON MATCHING THE SCHEMA FOR YOUR CHOSEN GAME MODE:
 
@@ -120,7 +120,7 @@ Generate 4 rounds (3 to complete a 3-in-a-row streak + 1 reserve round if they m
   "diagnosis_reason": "One encouraging sentence explaining why this grammar/precision drill fits their draft.",
   "rounds": [
     {{
-      "prompt_sentence": "A realistic business sentence with ___ where the target grammar/word goes.",
+      "prompt_sentence": "A thoughtful humanities sentence with ___ where the target grammar/word goes.",
       "options": ["Option A", "Option B", "Option C"],
       "correct_index": 0,
       "hint": "Short Socratic clue without giving the answer away.",
@@ -137,7 +137,7 @@ Generate 2 rounds of phrase-ordering puzzles (each sentence split into 5 to 6 lo
   "diagnosis_reason": "One encouraging sentence explaining why practicing sentence flow and linkers will elevate their draft.",
   "rounds": [
     {{
-      "goal": "Short instruction (e.g., 'Connect an advantage with a contrasting risk using a formal linker.')",
+      "goal": "Short instruction (e.g., 'Connect a cultural benefit with a contrasting drawback using a formal linker.')",
       "tiles": ["Chunk 1", "Chunk 2", "Chunk 3", "Chunk 4", "Chunk 5"],
       "correct_order": ["Chunk 1", "Chunk 2", "Chunk 3", "Chunk 4", "Chunk 5"],
       "hint": "Clue about which linker or clause opens or bridges the idea.",
@@ -147,20 +147,20 @@ Generate 2 rounds of phrase-ordering puzzles (each sentence split into 5 to 6 lo
 }}
 
 --- IF YOU CHOSE "register_makeover" ---
-Generate 3 rounds where the student upgrades two casual words ([1] and [2]) in a workplace sentence using formal Power Tokens:
+Generate 3 rounds where the student upgrades two casual words ([1] and [2]) in an academic humanities sentence using formal Power Tokens:
 {{
   "game_type": "register_makeover",
-  "game_title": "💼 Boardroom Register Makeover",
-  "diagnosis_reason": "One encouraging sentence noting that their ideas are solid and we are upgrading casual phrasing to executive English.",
+  "game_title": "🎓 Academic Register Makeover",
+  "diagnosis_reason": "One encouraging sentence noting that their ideas are solid and we are upgrading casual phrasing to formal academic English.",
   "rounds": [
     {{
-      "sentence_template": "Managers should [1] clear guidelines because poor communication can [2] team morale.",
-      "casual_1": "make",
-      "casual_2": "hurt",
-      "token_bank": ["establish", "undermine", "chat", "postpone", "guess"],
-      "correct_tokens": ["establish", "undermine"],
-      "hint": "Look for a formal verb meaning 'set up' for [1] and 'weaken' for [2].",
-      "explanation": "'Establish' and 'undermine' replace everyday verbs with precise business register."
+      "sentence_template": "Historians often [1] primary sources carefully because biased accounts can [2] our understanding of the past.",
+      "casual_1": "look at",
+      "casual_2": "mess up",
+      "token_bank": ["examine", "distort", "guess", "postpone", "chat"],
+      "correct_tokens": ["examine", "distort"],
+      "hint": "Look for a formal verb meaning 'analyze closely' for [1] and 'twist or misrepresent' for [2].",
+      "explanation": "'Examine' and 'distort' replace everyday phrasing with precise academic register."
     }}
   ]
 }}
@@ -267,7 +267,7 @@ def chat_handler(path):
                 formatted_excludes = ", ".join(f'"{t}"' for t in exclude_list[-15:])
                 exclusion_rule = f"DO NOT repeat or closely mirror any of these previous topics: {formatted_excludes}."
             else:
-                exclusion_rule = "Generate 3 distinct creative workplace dilemmas."
+                exclusion_rule = "Generate 3 distinct, thought-provoking humanities discussion prompts."
 
             prompt = TOPIC_BASE_PROMPT.format(
                 theme_focus=random_theme,
@@ -388,7 +388,7 @@ def chat_handler(path):
                 0,
                 types.Content(
                     role="user",
-                    parts=[types.Part.from_text(text="Please evaluate my business writing submission.")]
+                    parts=[types.Part.from_text(text="Please evaluate my English writing submission.")]
                 )
             )
 
