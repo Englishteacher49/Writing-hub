@@ -12,9 +12,26 @@ PRIMARY_MODEL = "gemini-3.5-flash-lite"
 FALLBACK_MODEL = "gemini-4-hydrogen"
 WEBHOOK_URL = os.environ.get("GOOGLE_SHEET_WEBHOOK_URL")
 
+BACKUP_TOPICS = [
+    {
+        "title": "Technology & Human Agency",
+        "prompt": "Does artificial intelligence enhance human creativity, or does it erode critical thinking and authentic expression?"
+    },
+    {
+        "title": "Literature & Moral Responsibility",
+        "prompt": "Should classic literary works be judged by modern ethical standards, or understood strictly within their historical context?"
+    },
+    {
+        "title": "Progress & Cultural Identity",
+        "prompt": "Can rapid globalization coexist with the preservation of local languages and minority cultural traditions?"
+    }
+]
+
 
 def generate_with_fallback(prompt, system_instruction=None, response_mime_type=None):
-    config_args = {}
+    config_args = {
+        "http_options": types.HttpOptions(timeout=7000)
+    }
     if system_instruction:
         config_args["system_instruction"] = system_instruction
     if response_mime_type:
@@ -52,16 +69,19 @@ def get_topics():
     data = request.json or {}
     writing_task = data.get("writing_task", "Body Paragraph")
 
-    prompt = f"""Generate 3 thought-provoking, debate-worthy humanities essay prompts (covering literature, ethics, philosophy, history, or culture) suitable for undergraduate English students practicing: {writing_task}.
+    prompt = f"""Generate 3 debate-worthy humanities essay prompts (literature, ethics, philosophy, history, or culture) for undergraduate English students practicing: {writing_task}.
 Return strictly valid JSON as a list of 3 objects, each with keys "title" and "prompt".
-Keep each prompt clear, engaging, and open to a multi-point argument."""
+Keep each prompt concise and open to a multi-point argument."""
 
     try:
         raw = generate_with_fallback(prompt, response_mime_type="application/json")
         topics = json.loads(raw)
-        return jsonify({"topics": topics})
+        if isinstance(topics, list) and len(topics) >= 1:
+            return jsonify({"topics": topics[:3]})
+        return jsonify({"topics": BACKUP_TOPICS})
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
+        print(f"Topics fallback triggered: {e}")
+        return jsonify({"topics": BACKUP_TOPICS})
 
 
 @app.route("/api/coach", methods=["POST"])
@@ -78,8 +98,8 @@ def coach():
         "Thesis Statement": """
 TASK-SPECIFIC CRITERIA (THESIS STATEMENT):
 1. Must be ONE single sentence (flag if they wrote two or more sentences).
-2. Must be a clear declarative claim—NOT a question (if they wrote a question, ask how they could turn that question into a direct answer/claim).
-3. Must preview the specific main points or reasons that will be discussed (a roadmap), rather than making a vague or overly broad statement.
+2. Must be a clear declarative claim—NOT a question (if they wrote a question, ask how they could turn that question into a direct claim).
+3. Must preview the specific main points or reasons to be discussed (a roadmap), rather than making a vague or overly broad statement.
 """,
         "Introduction": """
 TASK-SPECIFIC CRITERIA (INTRODUCTION WITH THESIS):
@@ -151,7 +171,7 @@ Provide your coaching feedback following all task-specific criteria and strict n
 
         return jsonify({"feedback": feedback})
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
+        return jsonify({"error": f"Coaching service temporarily busy ({e}). Please click Get Coaching Feedback again."}), 500
 
 
 @app.route("/api/game", methods=["POST"])
@@ -170,8 +190,18 @@ Return strictly valid JSON with keys:
         raw = generate_with_fallback(prompt, response_mime_type="application/json")
         game_data = json.loads(raw)
         return jsonify(game_data)
-    except Exception as e:
-        return jsonify({"error": str(e)}), 500
+    except Exception:
+        return jsonify({
+            "question": "Which of the following is the strongest declarative thesis statement?",
+            "options": [
+                "A. How does social media impact modern political discourse?",
+                "B. This essay will talk about social media and politics.",
+                "C. Social media weakens democratic debate by amplifying algorithmic echo chambers, rewarding emotional outrage, and spreading unverified information.",
+                "D. Social media is very popular today and has both good and bad effects on society."
+            ],
+            "correct_index": 2,
+            "explanation": "Option C is a single declarative sentence (not a question) that takes a clear stand and previews three specific points to be discussed. Options A, B, and D are either a question, an announcement, or too vague."
+        })
 
 
 @app.route("/api/submit_teacher", methods=["POST"])
